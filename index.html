@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie mania</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+  <!-- Navigation Bar -->
+  <nav class="bg-gray-800 text-white fixed w-full top-0 z-10 shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="text-2xl font-bold">Movie Mania </div>
+      <div class="flex space-x-4">
+        <button onclick="window.location.reload()" class="px-4 py-2 rounded-md hover:bg-gray-700 transition duration-300">Home</button>
+        <button onclick="document.getElementById('movieForm').scrollIntoView({behavior: 'smooth'})" class="px-4 py-2 rounded-md hover:bg-gray-700 transition duration-300">Add Movie</button>
+        <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})" class="px-4 py-2 rounded-md hover:bg-gray-700 transition duration-300">About</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto pt-24 pb-8 px-4">
+    <!-- Form for adding/updating movies -->
+    <form id="movieForm" class="mb-8 grid grid-cols-2 gap-4 bg-white p-6 rounded-lg shadow-lg">
+      <input type="hidden" id="movieId">
+      <input type="text" id="title" placeholder="Title" class="p-2 border rounded" required>
+      <input type="text" id="director" placeholder="Director" class="p-2 border rounded" required>
+      <input type="text" id="genre" placeholder="Genre" class="p-2 border rounded" required>
+      <input type="number" id="release_year" placeholder="Release Year" class="p-2 border rounded" required>
+      <input type="number" id="rating" placeholder="Rating (e.g., 8.5)" step="0.1" class="p-2 border rounded" required>
+      <button type="submit" class="col-span-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 transition duration-300">Add Movie</button>
+    </form>
+
+    <!-- Movie list table -->
+    <table id="movieTable" class="w-full border-collapse bg-white rounded-lg shadow-lg">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="p-2 border">ID</th>
+          <th class="p-2 border">Title</th>
+          <th class="p-2 border">Director</th>
+          <th class="p-2 border">Genre</th>
+          <th class="p-2 border">Year</th>
+          <th class="p-2 border">Rating</th>
+          <th class="p-2 border">Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- About Section -->
+    <section id="about" class="mt-8 bg-white p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold mb-4">About Movie Catalog</h2>
+      <p class="text-gray-700">This application allows users to manage a movie catalog. You can browse, add, edit, and delete movies with ease. Built with Node.js, Express.js, MySQL, and styled with Tailwind CSS for a modern, responsive experience.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
